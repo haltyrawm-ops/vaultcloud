@@ -1150,19 +1150,27 @@ export default function App() {
                                 : dark ? 'bg-[#151519] border-zinc-800/80 hover:border-zinc-700 hover:bg-[#19191f]' : 'bg-white border-slate-200 hover:border-slate-300'
                           }`}
                         >
-                          <div className={`relative h-32 w-full rounded-xl overflow-hidden border flex items-center justify-center ${
-                            f.type === 'file' && f.has_thumb ? 'bg-black/40 border-zinc-800/60' : `bg-gradient-to-br ${getCardSlotGrad(f)}`
-                          }`}>
-                            {f.type === 'file' && f.has_thumb ? (
-                              <>
-                                <img src={thumbUrl(f)} alt={f.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                                {isVideoFile(f) && (
-                                  <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                                    <div className="w-9 h-9 rounded-full bg-black/60 backdrop-blur flex items-center justify-center text-white"><Play size={16} className="ml-0.5" /></div>
-                                  </div>
-                                )}
-                              </>
-                            ) : (
+                          <div className={`relative aspect-video w-full rounded-xl overflow-hidden border flex items-center justify-center ${
+  f.type === 'file' && f.has_thumb ? 'bg-black/60 border-zinc-800/60' : `bg-gradient-to-br ${getCardSlotGrad(f)}`
+}`}>
+  {f.type === 'file' && f.has_thumb ? (
+    <>
+      <img
+        src={thumbUrl(f)}
+        alt={f.name}
+        loading="lazy"
+        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+      />
+      <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none" />
+      {isVideoFile(f) && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/15 group-hover:bg-black/30 transition">
+          <div className="w-10 h-10 rounded-full bg-black/65 group-hover:bg-blue-600/90 backdrop-blur-sm border border-white/15 flex items-center justify-center text-white shadow-lg transition">
+            <Play size={17} className="ml-0.5" />
+          </div>
+        </div>
+      )}
+    </>
+  ) : (
                               <div className="flex flex-col items-center gap-1.5">
                                 {getIcon(f, 30)}
                                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/30 text-zinc-400">
