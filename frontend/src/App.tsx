@@ -490,14 +490,7 @@ export default function App() {
     return `/api/files/${f.id}/thumbnail?token=${token}${v ? `&v=${v}` : ''}`;
   };
 
-  const handleVideoHover = (f: any) => {
-    if (!isVideoFile(f) || warmedIdsRef.current.has(f.id)) return;
-    if (dragHoverTimerRef.current) window.clearTimeout(dragHoverTimerRef.current);
-    dragHoverTimerRef.current = window.setTimeout(() => {
-      warmedIdsRef.current.add(f.id);
-      api(`/api/files/${f.id}/warmup`, { method: 'POST' }).catch(() => {});
-    }, 250);
-  };
+  const handleVideoHover = (_f: any) => {};
 
   const cancelVideoHover = () => {
     if (dragHoverTimerRef.current) { window.clearTimeout(dragHoverTimerRef.current); dragHoverTimerRef.current = null; }
